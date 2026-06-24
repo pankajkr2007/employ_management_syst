@@ -1,0 +1,12 @@
+[build]
+builder = "nixpacks"
+
+[build.nixpacksPlan]
+providers = ["java"]
+
+[deploy]
+startCommand = "cd backend && java -jar target/employee-management-system-1.0.0.jar"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10
+healthcheckPath = "/actuator/health"
+healthcheckTimeout = 100

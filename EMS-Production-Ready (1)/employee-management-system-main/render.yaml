@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: ems-backend
+    runtime: java
+    plan: free
+    rootDir: backend
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/employee-management-system-1.0.0.jar
+    envVars:
+      - key: DB_URL
+        fromDatabase:
+          name: ems-mysql
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: ems-mysql
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ems-mysql
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
+    healthCheckPath: /actuator/health
+
+  - type: web
+    name: ems-frontend
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: ""
+    staticPublishPath: ./
+
+  - type: pserv
+    name: ems-mysql
+    runtime: mysql
+    plan: free
+    ipAllowList: []
+    disk:
+      name: mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 1
